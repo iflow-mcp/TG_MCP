@@ -1,10 +1,20 @@
 [project]
-name = "mcp-server-demo"
+name = "iflow-mcp_tg-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "A lightweight Python interface that exposes TigerGraph operations as structured tools and URI-based resources for MCP agents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "mcp[cli]>=1.6.0",
     "pytigergraph>=1.8.6",
 ]
+
+[project.scripts]
+tg-mcp = "main:main"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "tg_tools", "tg_client", "tg_resources", "config"]
